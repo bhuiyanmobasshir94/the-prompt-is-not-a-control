@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.demo/
+eval/last_run.json
+policies/applied/*.cedar
+.pytest_cache/

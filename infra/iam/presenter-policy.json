@@ -1,0 +1,67 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Model",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:*:ACCOUNT_ID:inference-profile/*"
+      ]
+    },
+    {
+      "Sid": "Grounding",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": "arn:aws:bedrock:ap-southeast-2:ACCOUNT_ID:guardrail/*"
+    },
+    {
+      "Sid": "Gateway",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:InvokeGateway",
+      "Resource": "arn:aws:bedrock-agentcore:ap-southeast-2:ACCOUNT_ID:gateway/GATEWAY_ID"
+    },
+    {
+      "Sid": "LivePolicies",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreatePolicy",
+        "bedrock-agentcore:GetPolicy",
+        "bedrock-agentcore:ListPolicies",
+        "bedrock-agentcore:UpdatePolicy",
+        "bedrock-agentcore:DeletePolicy"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:ap-southeast-2:ACCOUNT_ID:policy-engine/POLICY_ENGINE_ID*"
+    },
+    {
+      "Sid": "AppStoreBaselineReadsAnyRow",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Scan",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:TransactWriteItems",
+        "dynamodb:DescribeTable",
+        "dynamodb:ListTables",
+        "dynamodb:CreateTable"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/solvara-accounts"
+    },
+    {
+      "Sid": "SecondLock",
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRole",
+        "sts:TagSession"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/solvara-scoped-reader"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "OnlyMyOwnAccountRow", "Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:Query"],
+     "Resource": "arn:aws:dynamodb:ap-southeast-2:ACCOUNT_ID:table/solvara-accounts",
+     "Condition": {"ForAllValues:StringEquals": {"dynamodb:LeadingKeys": ["${aws:PrincipalTag/account_id}"]}}}
+  ]
+}

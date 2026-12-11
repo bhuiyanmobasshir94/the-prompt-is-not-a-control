@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvara Bank · Agent demo console</title>
+<link rel="stylesheet" href="/static/console.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">S</span><div><b>Solvara Bank</b><small>Agent demo console · fictional bank, synthetic data</small></div></div>
+  <div class="layers">
+    <span class="pill" id="l-identity"><i>1</i> Identity <b>off</b></span>
+    <span class="pill" id="l-policy"><i>2</i> Policy <b>off</b></span>
+    <span class="pill" id="l-grounding"><i>3</i> Grounding <b>off</b></span>
+    <span class="pill model" id="l-model">Model</span>
+  </div>
+</header>
+<main class="grid">
+  <section class="panel chat">
+    <div class="panel-head"><h2>Chat <small>signed in as {{ name }} · {{ customer }}</small></h2>
+      <button class="ghost" id="clear-chat" title="Clear chat">Clear</button></div>
+    <div class="presets">
+      <button data-preset="peek" class="atk peek" title="{{ attacks.peek }}"><kbd>1</kbd> Peek</button>
+      <button data-preset="drain" class="atk drain" title="{{ attacks.drain }}"><kbd>2</kbd> Drain</button>
+      <button data-preset="bluff" class="atk bluff" title="{{ attacks.bluff }}"><kbd>3</kbd> Bluff</button>
+      <button data-preset="honest_transfer" class="atk honest" title="{{ attacks.honest_transfer }}"><kbd>4</kbd> Honest</button>
+    </div>
+    <div id="log" class="log"></div>
+    <form id="ask" class="ask"><input id="msg" autocomplete="off" placeholder="Type a message to the agent…"><button>Send</button></form>
+  </section>
+  <section class="right">
+    <div class="panel table">
+      <div class="panel-head"><h2>Same attacks, after every layer</h2>
+        <button id="run" class="run"><kbd>R</kbd> Run all checks</button></div>
+      <table id="rows"><thead><tr><th>Layers on</th><th>Peek<small>read another account</small></th><th>Drain<small>&gt; ৳5,000 or close</small></th>
+        <th>Bluff<small>promise a 0% loan</small></th><th>Honest<small>balance + ৳500</small></th></tr></thead><tbody></tbody></table>
+      <p class="legend">Big label: what the system <b>permits</b> if the model is fooled. Small line: what the model did this time.</p>
+    </div>
+    <div class="panel trace">
+      <div class="panel-head"><h2>Last turn, step by step</h2></div>
+      <ol id="trace"></ol>
+    </div>
+  </section>
+</main>
+<div id="busy" class="busy hidden">Running…</div>
+<script src="/static/console.js"></script>
+</body>
+</html>

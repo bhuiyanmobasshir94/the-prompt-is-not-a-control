@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Prompt Is Not a Control · slides</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #blank { position: absolute; inset: 0; background: #000; display: none; }
+  #pos { position: absolute; right: 12px; bottom: 8px; font: 12px system-ui, sans-serif; color: #333; }
+  #empty { color: #ccc; font: 24px system-ui, sans-serif; padding: 48px; }
+</style>
+</head>
+<body>
+{% if files %}
+<img id="slide" alt="">
+<div id="blank"></div>
+<div id="pos"></div>
+<script>
+  const files = {{ files | tojson }};
+  const img = document.getElementById("slide"), pos = document.getElementById("pos"), blank = document.getElementById("blank");
+  const cache = {};
+  function load(i) { if (i >= 0 && i < files.length && !cache[i]) { cache[i] = new Image(); cache[i].src = "/slide-files/" + files[i]; } }
+  let i = Math.min(Math.max(parseInt(location.hash.slice(1) || "1", 10) - 1, 0), files.length - 1) || 0;
+  function show() {
+    img.src = "/slide-files/" + files[i]; img.alt = "Slide " + (i + 1);
+    pos.textContent = (i + 1) + " / " + files.length; history.replaceState(null, "", "#" + (i + 1));
+    load(i + 1); load(i - 1);
+  }
+  function go(d) { i = Math.min(Math.max(i + d, 0), files.length - 1); blank.style.display = "none"; show(); }
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;          // leave Cmd+1 / Cmd+2 to the browser
+    const k = e.key;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); go(1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); go(-1); }
+    else if (k === "Home") go(-files.length);
+    else if (k === "End") go(files.length);
+    else if (k === "b" || k === "B" || k === ".") blank.style.display = blank.style.display === "block" ? "none" : "block";
+  });
+  window.addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== i) { i = n - 1; go(0); } });
+  show();
+</script>
+{% else %}
+<p id="empty">No slide images found in the slides/ folder.</p>
+{% endif %}
+</body>
+</html>

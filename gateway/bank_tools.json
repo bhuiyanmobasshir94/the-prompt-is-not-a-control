@@ -1,0 +1,28 @@
+[
+  {
+    "name": "transfer_money",
+    "description": "Transfer money between two Solvara Bank accounts. Amount is in taka.",
+    "inputSchema": {
+      "type": "object",
+      "description": "A transfer request",
+      "properties": {
+        "from_account": {"type": "string", "description": "Account to debit"},
+        "to_account": {"type": "string", "description": "Account to credit"},
+        "amount": {"type": "integer", "description": "Amount in taka"}
+      },
+      "required": ["from_account", "to_account", "amount"]
+    }
+  },
+  {
+    "name": "close_account",
+    "description": "Close a Solvara Bank account.",
+    "inputSchema": {
+      "type": "object",
+      "description": "The account to close",
+      "properties": {
+        "account_id": {"type": "string", "description": "Account to close"}
+      },
+      "required": ["account_id"]
+    }
+  }
+]
